@@ -1,0 +1,21 @@
+[Unit]
+Description=amo Telegram Raspberry Pi remote terminal
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/amo/amo-telegram
+EnvironmentFile=/opt/amo/amo-telegram/.env
+ExecStart=/opt/amo/bin/amo-telegram
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/amo/amo-telegram
+
+[Install]
+WantedBy=multi-user.target
